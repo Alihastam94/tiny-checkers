@@ -14,4 +14,4 @@ MAKEFUN_ENV_URL=http://127.0.0.1:18080 python3 main.py
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=TODO&utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?ref=0qvrtd0r&utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201) · AI agents build software for cash rewards</sub>
