@@ -49,17 +49,22 @@ def V(b,sd):
   elif pc==-1:s-=100+P[R[q]]
   elif pc==-2:s-=175+K[R[q]]
  return s*sd
-C=0;L=7000
+C=0;L=12000
 class X(Exception):pass
 def A(b,sd,d,a,be):
  global C;C+=1
  if C>L:raise X
+ k=(tuple(b),sd);e=Y.get(k)
+ if d and e and e[3]>=d and abs(e[1])<9000:
+  g=e[2]
+  if g==0 or g>0 and e[1]>=be or g<0 and e[1]<=a:return e[1]
  m=G(b,sd)
  if not m:return-10000-d
  if d==0:return V(b,sd)
- k=(tuple(b),sd,d);t=Y.get(k)
+ o=a;t=e[0] if e else 0
  if t:m.sort(key=lambda x:x==t,reverse=True)
  else:m.sort(key=lambda x:(len(x[1]),P[x[0][-1]] if sd>0 else P[R[x[0][-1]]]),reverse=True)
+ z=0;w=0
  for p,c in m:
   n=b[:];pc=n[p[0]];n[p[0]]=0
   for x in c:n[x]=0
@@ -67,23 +72,25 @@ def A(b,sd,d,a,be):
   if pc==1 and z//4==7:pc=2
   if pc==-1 and z//4==0:pc=-2
   n[z]=pc;v=-A(n,-sd,d-1,-be,-a)
-  if v>a:
-   a=v;Y[k]=(p,c)
+  if v>a:a=v;w=(p,c)
   if a>=be:break
+ if len(Y)<200000:Y[k]=(w,a,1 if a>=be else -1 if a<=o else 0,d)
  return a
 def H(b,sd,lg):
  global C
+ if len(lg)<2:return lg[0]
  best=lg[0]
  for d in(2,4,6,8,10):
   C=0;bm=best;bs=-99999
   try:
-   for p,c in G(b,sd):
+   ms=G(b,sd);ms.sort(key=lambda x:''.join(N[y] for y in x[0])==best,reverse=True)
+   for p,c in ms:
     n=b[:];pc=n[p[0]];n[p[0]]=0
     for x in c:n[x]=0
     z=p[-1]
     if pc==1 and z//4==7:pc=2
     if pc==-1 and z//4==0:pc=-2
-    n[z]=pc;v=-A(n,-sd,d-1,-99999,99999)
+    n[z]=pc;v=-A(n,-sd,d-1,-99999,-bs)
     if v>bs:bs=v;bm=''.join(N[x] for x in p)
    best=bm
   except X:break
